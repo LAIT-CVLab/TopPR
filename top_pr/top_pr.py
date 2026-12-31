@@ -62,7 +62,7 @@ def compact_KDE(data, position, h, kernel = "cosine"):
             sample_score = dist[iloop][np.where(dist[iloop] ** 2 <= (h**2))]
             p_hat = np.append(p_hat, 
                         (1 / len(data)) * ((3 / (4 * h)) ** len(data[0])) * ((len(sample_score)) - 
-                        np.sum(sample_score / (h ** 2))))
+                        np.sum((sample_score / h) ** 2)))
         return p_hat
     
     # Cosine kernel
